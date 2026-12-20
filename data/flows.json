@@ -1,0 +1,14 @@
+{
+  "updated_at": null,
+  "source": "Farside Investors",
+  "assets": {
+    "BTC": {
+      "source": "https://farside.co.uk/btc/",
+      "rows": []
+    },
+    "ETH": {
+      "source": "https://farside.co.uk/eth/",
+      "rows": []
+    }
+  }
+}
