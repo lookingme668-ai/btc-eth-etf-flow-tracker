@@ -167,3 +167,9 @@ td.missing{text-align:center;color:#52647b}
 .flow-table thead tr:first-child th.asset-spacer{background:transparent!important;border-bottom:0!important;padding:0!important}
 .flow-table thead tr:first-child th.btc-head{background:rgba(57,214,161,.075)!important}
 .flow-table thead tr:first-child th.eth-head{background:rgba(124,174,255,.085)!important}
+
+/* Full-width asset color bands; label aligned over the first (daily flow) column */
+.flow-table thead tr:first-child th.asset-head{height:46px;vertical-align:middle!important;text-align:left!important;padding:12px 8px 12px 48px!important;border-bottom:2px solid currentColor!important}
+.flow-table thead tr:first-child th.btc-head{background:rgba(57,214,161,.075)!important;color:#39d6a1!important}
+.flow-table thead tr:first-child th.eth-head{background:rgba(124,174,255,.085)!important;color:#7caeff!important}
+.flow-table tbody td.detail-cell{text-align:center!important;font-variant-numeric:tabular-nums;letter-spacing:0}
