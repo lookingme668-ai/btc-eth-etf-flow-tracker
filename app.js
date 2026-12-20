@@ -87,7 +87,8 @@ async function load(){
   store=payload;render();
   $("status").textContent="数据已载入 · BTC与ETH同屏";
   $("updated").textContent="数据抓取时间："+(store.updated_at||"—")+" · 来源："+(store.source||"—");
-  const freshness=$("freshnessStatus");if(freshness){const stamp=Date.parse(store.updated_at||"");const age=Number.isFinite(stamp)?(Date.now()-stamp)/3600000:Infinity;freshness.textContent=age<=36?"数据抓取正常":age<=72?"数据可能延迟":"数据更新较旧";freshness.className="freshness-pill "+(age<=36?"fresh":age<=72?"stale":"old");}
+  const freshness=$("freshnessStatus");if(freshness){const stamp=Date.parse(store.updated_at||"");const age=Number.isFinite(stamp)?(Date.now()-stamp)/3600000:Infinity;freshness.textContent=age<=36?"抓取时间较新":age<=72?"抓取可能延迟":"抓取时间较旧";freshness.className="freshness-pill "+(age<=36?"fresh":age<=72?"stale":"old");}
+  const qualityLine=$("qualityStatus");if(qualityLine){const summary=["BTC","ETH"].map(a=>{const rs=rows(a),bad=rs.filter(r=>{const d=check(r);return d!=null&&Math.abs(d)>.11}),missing=rs.filter(r=>r.fund_total==null).length;return a+"："+bad.length+" 个差异"+(missing?"，"+missing+" 日无明细":"")}).join("；");const recent=["BTC","ETH"].flatMap(a=>rows(a).filter(r=>{const d=check(r);return d!=null&&Math.abs(d)>.11}).slice(-3).map(r=>a+" "+r.date+" 差额 "+fmt(check(r))));qualityLine.textContent="历史交叉校验："+summary+(recent.length?"。最近异常："+recent.join("；"):"。当前可核对记录未发现差异。");}
   $("sourceNote").textContent=store.source_note||"";
  }catch(error){
   $("status").textContent="数据读取失败";
