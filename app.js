@@ -19,5 +19,29 @@ let funds=Object.entries(last?.funds||{}).filter(([,v])=>v!=null).sort((x,y)=>y[
 $("rolling").innerHTML=["BTC","ETH"].map(a=>'<div class="rolling-asset"><b>'+a+'</b>'+[5,10,30,90].map(n=>{let rs=data[a].slice(-n),v=rs.length===n?rs.reduce((s,x)=>s+x.total,0):null;return'<div><span>近'+n+'日</span><strong class="'+cls(v)+'">'+money(v)+'</strong></div>'}).join("")+'</div>').join("");
 let bars="";for(let [a,color] of [["BTC","#39d6a1"],["ETH","#7caeff"]]){let rs=data[a].slice(-30),max=Math.max(1,...rs.map(r=>Math.abs(r.total))),base=a==="BTC"?72:155,w=900,bw=w/Math.max(rs.length,1)-5;bars+=rs.map((r,i)=>{let h=Math.max(1,Math.abs(r.total)/max*52),x=i*w/rs.length+2,y=r.total>=0?base-h:base;return'<rect x="'+x+'" y="'+y+'" width="'+Math.max(2,bw)+'" height="'+h+'" rx="2" fill="'+color+'"><title>'+a+" "+r.date+" "+fmt(r.total)+'</title></rect>'}).join("")}
 $("trendChart").innerHTML='<div class="chart-legend">🟢 BTC（上方）　🔵 ETH（下方）</div><svg viewBox="0 0 900 210" style="width:100%;height:auto"><line x1="0" y1="72" x2="900" y2="72" stroke="#53657d"/><line x1="0" y1="155" x2="900" y2="155" stroke="#53657d"/>'+bars+'</svg><div class="chart-labels">最近30个交易日 · 两种资产各自刻度</div>'}
-async function load(){$("status").textContent="正在检查数据…";try{let payload=null,lastError=null;for(const url of ["./data/flows.json?_= "+Date.now(),"https://raw.githubusercontent.com/lookingme668-ai/btc-eth-etf-flow-tracker/main/data/flows.json?_= "+Date.now()]){try{const r=await fetch(url.replace("?_= ","?_="),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);payload=await r.json();if(payload?.assets?.BTC?.rows?.length&&payload?.assets?.ETH?.rows?.length)break;payload=null;throw Error("BTC或ETH数据不完整")}catch(e){lastError=e}}if(!payload)throw lastError||Error("数据文件无法读取");store=payload;render();$("status").textContent="数据已载入 · BTC与ETH同屏";$("updated").textContent="数据更新时间："+(store.updated_at||"—")+" · 来源："+(store.source||"—");$("sourceNote").textContent=store.source_note||""}catch(e){$("status").textContent="数据读取失败，正在保留页面";$("updated").textContent="读取错误："+(e?.message||"未知错误");$("flowRows").innerHTML='<tr><td colspan="6" class="empty">数据暂时无法载入，请稍后刷新。详细原因："+(e?.message||"未知错误")+'</td></tr>'}}
+async function load(){
+ $("status").textContent="正在检查数据…";
+ try{
+  const urls=["./data/flows.json?_="+Date.now(),"https://raw.githubusercontent.com/lookingme668-ai/btc-eth-etf-flow-tracker/main/data/flows.json?_="+Date.now()];
+  let payload=null,lastError=null;
+  for(const url of urls){
+   try{
+    const response=await fetch(url,{cache:"no-store"});
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    const candidate=await response.json();
+    if(!candidate?.assets?.BTC?.rows?.length||!candidate?.assets?.ETH?.rows?.length)throw new Error("BTC或ETH数据不完整");
+    payload=candidate;break;
+   }catch(error){lastError=error;}
+  }
+  if(!payload)throw lastError||new Error("数据文件无法读取");
+  store=payload;render();
+  $("status").textContent="数据已载入 · BTC与ETH同屏";
+  $("updated").textContent="数据更新时间："+(store.updated_at||"—")+" · 来源："+(store.source||"—");
+  $("sourceNote").textContent=store.source_note||"";
+ }catch(error){
+  $("status").textContent="数据读取失败";
+  $("updated").textContent="读取错误："+(error?.message||"未知错误");
+  $("flowRows").textContent="数据暂时无法载入，请稍后刷新。";
+ }
+}
 document.querySelectorAll(".period").forEach(b=>b.addEventListener("click",()=>{days=b.dataset.days;document.querySelectorAll(".period").forEach(x=>x.classList.toggle("active",x===b));if(store)render()}));$("refresh").addEventListener("click",load);load();
