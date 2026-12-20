@@ -146,3 +146,18 @@ td.missing{text-align:center;color:#52647b}
 .flow-table thead tr:first-child th:first-child{vertical-align:middle!important;text-align:left!important}
 .flow-table tbody td{vertical-align:middle}
 .flow-table tbody td.check-cell{font-weight:700;text-align:center!important}
+
+/* Subtle BTC / ETH column identity */
+.flow-table thead tr:nth-child(2) th:nth-child(-n+3){background:rgba(57,214,161,.045)}
+.flow-table thead tr:nth-child(2) th:nth-child(n+4){background:rgba(124,174,255,.055)}
+.flow-table tbody td:nth-child(2),.flow-table tbody td:nth-child(3),.flow-table tbody td:nth-child(4){background-color:rgba(57,214,161,.025)}
+.flow-table tbody td:nth-child(5),.flow-table tbody td:nth-child(6),.flow-table tbody td:nth-child(7){background-color:rgba(124,174,255,.03)}
+.flow-table tbody tr:hover td{background-color:rgba(124,174,255,.075)}
+.flow-table thead th.btc-head{background:rgba(57,214,161,.075)!important}
+.flow-table thead th.eth-head{background:rgba(124,174,255,.085)!important}
+/* Tooltip is moved to body so chart containers cannot clip it; scroll is handled directly */
+.candle-tooltip{position:fixed!important;z-index:99999;width:270px;max-height:min(360px,55vh);overflow-y:auto!important;overflow-x:hidden!important;pointer-events:auto!important;touch-action:pan-y;overscroll-behavior-y:contain;scrollbar-gutter:stable;cursor:auto}
+.candle-tooltip *{pointer-events:auto}
+.candle-tooltip::-webkit-scrollbar{width:9px}
+.candle-tooltip::-webkit-scrollbar-track{background:#152238;border-radius:8px}
+.candle-tooltip::-webkit-scrollbar-thumb{background:#607895;border:2px solid #152238;border-radius:8px}
