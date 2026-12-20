@@ -20,8 +20,8 @@
   <section class="metrics" id="metrics">
     <article class="metric"><span>BTC 最新交易日净流入</span><strong id="btcLatest">—</strong><small id="btcDate">等待数据</small></article>
     <article class="metric"><span>ETH 最新交易日净流入</span><strong id="ethLatest">—</strong><small id="ethDate">等待数据</small></article>
-    <article class="metric"><span>BTC 近 5 个交易日</span><strong id="btc5">—</strong><small>按已发布交易日统计</small></article>
-    <article class="metric"><span>ETH 近 5 个交易日</span><strong id="eth5">—</strong><small>按已发布交易日统计</small></article>
+    <article class="metric"><span>BTC 近 5 个交易日</span><strong id="btc5">—</strong><small>按最近 5 个完整交易日统计</small></article>
+    <article class="metric"><span>ETH 近 5 个交易日</span><strong id="eth5">—</strong><small>按最近 5 个完整交易日统计</small></article>
   </section>
   <nav class="tabs">
     <button class="tab active" data-asset="BTC">BTC ETF</button>
@@ -33,17 +33,18 @@
       <div class="periods"><button class="period active" data-days="10">10 日</button><button class="period" data-days="30">30 日</button><button class="period" data-days="90">90 日</button><button class="period" data-days="all">全部</button></div>
     </div>
     <div class="table-wrap"><table><thead><tr><th>日期</th><th>基金明细合计</th><th>每日净流量</th><th>方向</th></tr></thead><tbody id="flowRows"><tr><td colspan="4" class="empty">数据载入中…</td></tr></tbody></table></div>
-    <div class="source-line">数据来源：<a href="https://farside.co.uk/btc/" target="_blank" rel="noreferrer">Farside BTC</a> · <a href="https://farside.co.uk/eth/" target="_blank" rel="noreferrer">Farside ETH</a> · <span id="updated">更新时间：—</span></div>
+    <div class="source-line">数据来源：<a href="https://www.coinboss.com/api-docs/reference/etf-flows" target="_blank" rel="noreferrer">CoinBoss ETF 每日总额接口</a> · <a href="https://www.coinboss.com/api-docs/reference/etf-detail" target="_blank" rel="noreferrer">基金明细接口</a> · <span id="updated">更新时间：—</span></div>
+    <div class="source-line" id="sourceNote"></div>
   </section>
   <section class="panel">
-    <div class="panel-head"><div><h2 id="fundTitle">BTC 各 ETF 最新交易日明细</h2><p>仅展示来源表中有明确数值的基金。</p></div></div>
+    <div class="panel-head"><div><h2 id="fundTitle">BTC 各 ETF 最新交易日明细</h2><p>仅展示来源中有明确数值的基金。</p></div></div>
     <div class="fund-grid" id="fundGrid"><div class="empty">等待数据…</div></div>
   </section>
   <section class="panel">
     <div class="panel-head"><div><h2>滚动资金汇总</h2><p>只统计已公布的完整净流量记录。</p></div></div>
     <div class="summary-grid" id="rolling"></div>
   </section>
-  <footer>说明：ETF 资金流是按美国交易日统计的每日数据，不是逐笔实时成交。Farside 数据可能修订；本页面仅作信息追踪，不构成投资建议。</footer>
+  <footer>说明：ETF 资金流按美国交易日统计，不是逐笔实时成交。数据可能由上游来源修订；若缺少完整记录，页面显示“待更新”，不以 0 替代。本页面仅作信息追踪，不构成投资建议。</footer>
 </main>
 <script src="app.js"></script>
 </body>
