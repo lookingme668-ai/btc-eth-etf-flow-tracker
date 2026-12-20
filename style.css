@@ -213,5 +213,5 @@ td.missing{text-align:center;color:#52647b}
 .metrics .latest-metric>strong .neutral{color:#dce8f7!important}
 
 /* Latest BTC / ETH headline values: larger and clearly readable */
-.metrics .latest-metric>strong .latest-value{font-size:36px!important;font-weight:900!important;line-height:1.2;display:inline-block}
-@media(max-width:520px){.metrics .latest-metric>strong .latest-value{font-size:27px!important}}
+.metrics .latest-metric>strong .latest-value{font-size:28px!important;font-weight:800!important;line-height:1.2;display:inline-block}
+@media(max-width:520px){.metrics .latest-metric>strong .latest-value{font-size:23px!important}}
