@@ -84,3 +84,26 @@ td.missing{text-align:center;color:#52647b}
 .tip-fund span{color:#aebed1}.tip-empty{color:var(--muted);padding:8px 0}
 .candle-note{font-size:11px;color:var(--muted);margin:10px 2px 2px;line-height:1.6}
 @media(max-width:520px){.candle-tooltip{width:min(310px,calc(100vw - 20px));font-size:11px}.tip-total{font-size:20px}}
+
+/* Final alignment and status-color correction for the 7-column comparison table */
+.flow-table{width:100%;min-width:1020px;table-layout:fixed;border-collapse:collapse}
+.flow-table col.col-date{width:112px}
+.flow-table col.col-net{width:190px}
+.flow-table col.col-detail{width:160px}
+.flow-table col.col-check{width:118px}
+.flow-table thead tr:first-child th.asset-head{height:48px;vertical-align:middle;text-align:center!important;padding:14px 8px 12px}
+.flow-table thead tr:first-child th:first-child{vertical-align:middle;text-align:left!important}
+.flow-table thead tr:nth-child(2) th{text-align:center!important;vertical-align:middle}
+.flow-table tbody td{vertical-align:middle}
+.flow-table tbody td.date-cell{text-align:left!important}
+.flow-table tbody td.net-cell{text-align:right!important}
+.flow-table tbody td.detail-cell{text-align:right!important}
+.flow-table tbody td.check-cell{text-align:center!important}
+.flow-table tbody td.check-cell.positive{color:var(--green)!important}
+.flow-table tbody td.check-cell.negative{color:var(--red)!important}
+.flow-table tbody td.check-cell.neutral{color:var(--muted)!important}
+.flow-table tbody td.net-cell.positive{color:var(--green)!important}
+.flow-table tbody td.net-cell.negative{color:var(--red)!important}
+/* Remove legacy nth-column coloring that incorrectly muted ETH validation marks. */
+.flow-table tbody td:nth-child(3),.flow-table tbody td:nth-child(7){font-size:12px;color:inherit}
+.flow-table tbody td:nth-child(5){font-size:inherit}
