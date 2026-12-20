@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
+import math
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "flows.json"
@@ -42,6 +43,24 @@ def fetch_asset(asset):
         })
     if not rows:
         raise RuntimeError(f"{asset}: API returned no complete daily totals")
+
+    # Reject malformed or regressed upstream responses before publishing.
+    seen = set()
+    for row in rows:
+        try:
+            datetime.strptime(row["date"], "%Y-%m-%d")
+            total = float(row["total"])
+        except (TypeError, ValueError) as exc:
+            raise RuntimeError(f"{asset}: invalid date or total in row {row}") from exc
+        if not math.isfinite(total):
+            raise RuntimeError(f"{asset}: non-finite daily total on {row['date']}")
+        if row["date"] in seen:
+            raise RuntimeError(f"{asset}: duplicate date {row['date']}")
+        seen.add(row["date"])
+        for ticker, value in row["funds"].items():
+            if value is not None and not math.isfinite(float(value)):
+                raise RuntimeError(f"{asset}: non-finite {ticker} value on {row['date']}")
+    rows.sort(key=lambda row: row["date"])
     return {
         "source": "CoinBoss public ETF flow API",
         "source_url": f"https://www.coinboss.com/api-docs/reference/etf-flows",
@@ -71,10 +90,41 @@ def main():
         # Do not publish a mixed/partial refresh as if both assets were updated.
         raise RuntimeError("BTC and ETH must both refresh successfully; " + "; ".join(errors))
 
+    # Guard against an unexpectedly shortened or rolled-back history.
+    for asset in ("BTC", "ETH"):
+        old_rows = previous.get("assets", {}).get(asset, {}).get("rows", [])
+        new_rows = assets[asset]["rows"]
+        if old_rows:
+            old_latest = max(row["date"] for row in old_rows)
+            new_latest = max(row["date"] for row in new_rows)
+            if new_latest < old_latest:
+                raise RuntimeError(f"{asset}: upstream latest date regressed from {old_latest} to {new_latest}")
+            if len(new_rows) < max(1, int(len(old_rows) * 0.98)):
+                raise RuntimeError(f"{asset}: history unexpectedly shrank from {len(old_rows)} to {len(new_rows)} rows")
+
+    quality = {}
+    for asset in ("BTC", "ETH"):
+        mismatches = []
+        missing_details = 0
+        for row in assets[asset]["rows"]:
+            if row["fund_total"] is None:
+                missing_details += 1
+                continue
+            delta = round(row["fund_total"] - row["total"], 3)
+            if abs(delta) > 0.11:
+                mismatches.append({"date": row["date"], "delta": delta})
+        quality[asset] = {
+            "checked_rows": len(assets[asset]["rows"]) - missing_details,
+            "missing_detail_rows": missing_details,
+            "mismatch_count": len(mismatches),
+            "recent_mismatches": mismatches[-10:]
+        }
+
     result = {
+        "quality": quality,
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": "CoinBoss public ETF flow API",
-        "source_note": "Daily totals and fund breakdowns are relayed from a public third-party ETF flow dataset. Values may be revised by the upstream provider.",
+        "source_note": "Daily totals and fund breakdowns are relayed from a public third-party ETF flow dataset. Values may be revised by the upstream provider. The workflow validates dates, duplicate rows, numeric values and history regression; fund-detail differences are flagged, not silently overwritten.",
         "assets": assets
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
