@@ -25,3 +25,39 @@ td:nth-child(5),td:nth-child(9){font-size:11px;font-weight:700}
 .chart-legend{display:flex;gap:16px;align-items:center;padding:0 4px 8px}
 .chart-labels{font-size:11px;color:var(--muted);padding:8px 4px}
 @media(prefers-reduced-motion:reduce){.trend-chart rect{animation:none}}
+
+table{min-width:900px;table-layout:fixed}
+table th:first-child,table td:first-child{width:112px;text-align:left}
+table th:nth-child(2),table th:nth-child(5){width:160px;text-align:center}
+table th:nth-child(3),table th:nth-child(6){width:150px;text-align:right}
+table th:nth-child(4),table th:nth-child(7){width:112px;text-align:center}
+thead tr:first-child th{background:#14243a;padding:15px 10px;font-size:13px;letter-spacing:.8px}
+thead tr:nth-child(2) th{background:#101c2e;padding:10px 8px;font-size:11px}
+th.btc-head{color:var(--green);border-bottom:2px solid var(--green)}
+th.eth-head{color:var(--blue);border-bottom:2px solid var(--blue)}
+tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+tbody tr:hover{background:rgba(124,174,255,.065)}
+td.date-cell{font-weight:650;color:#dce7f5}
+td.net-cell{font-size:14px;font-weight:750}
+td.net-cell small{display:block;font-size:10px;letter-spacing:.5px;font-weight:600;opacity:.85}
+td.detail-cell{color:#aebed1;font-size:12px}
+td.check-cell{text-align:center;font-size:11px;font-weight:750}
+td.missing{text-align:center;color:#52647b}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:20px}
+.chart-head h3{margin:0 0 4px}
+.chart-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.chart-toggle{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:9px;background:#0b1728}
+.chart-toggle button{border:0;background:transparent;padding:6px 9px;font-size:11px;color:var(--muted)}
+.chart-toggle button.active{background:#294363;color:#fff}
+.trend-chart{padding:12px;border:1px solid var(--line);border-radius:11px;background:#0b1728}
+.chart-legend{display:flex;gap:15px;flex-wrap:wrap;font-size:11px;margin:0 0 8px}
+.chart-asset-title{display:flex;justify-content:space-between;align-items:center;margin:12px 0 3px;font-size:12px}
+.chart-asset-title span{color:var(--muted);font-size:11px}
+.flow-svg{display:block;width:100%;height:auto;overflow:visible}
+.chart-grid{stroke:#25364d;stroke-width:1;opacity:.7}
+.chart-zero{stroke:#9aabc0;stroke-width:1.2;stroke-dasharray:4 4}
+.chart-date{fill:#8ea0b8;font-size:10px}
+.flow-bar{transform-box:fill-box;transform-origin:center;cursor:crosshair;transition:filter .15s}
+.flow-bar:hover{filter:brightness(1.4)}
+@media(max-width:760px){.chart-head{align-items:flex-start;flex-direction:column}.chart-controls{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.flow-bar{animation:none!important;transition:none!important}}
