@@ -1,6 +1,6 @@
 let store=null,days=10;const $=id=>document.getElementById(id);
-const fmt=n=>n==null?"待更新":(n>0?"+":n<0?"−":"")+Math.abs(Number(n)).toLocaleString("en-US",{maximumFractionDigits:1})+"M";
-const money=n=>{if(n==null)return"待更新";const v=Math.abs(Number(n))*1e6;let amount,unit;if(v>=1e8){amount=v/1e8;unit="亿美元"}else{amount=v/1e4;unit="万美元"}return(n>0?"+":n<0?"−":"")+amount.toLocaleString("zh-CN",{maximumFractionDigits:3})+unit};
+const fmt=n=>{if(n==null)return"待更新";const v=Math.abs(Number(n))*1e6;let amount,unit;if(v>=1e8){amount=v/1e8;unit="亿美元"}else{amount=v/1e4;unit="万美元"}return(n>0?"+":n<0?"−":"")+amount.toLocaleString("zh-CN",{maximumFractionDigits:3})+unit};
+const money=fmt;
 const money=n=>{if(n==null)return"待更新";let v=Math.abs(n)*1e6,u=v>=1e9?"B":v>=1e6?"M":v>=1e3?"K":"",d=u==="B"?1e9:u==="M"?1e6:u==="K"?1e3:1;return(n>0?"+":n<0?"−":"")+"$"+(v/d).toLocaleString("en-US",{maximumFractionDigits:1,minimumFractionDigits:u?1:0})+u};
 const cls=n=>n==null?"neutral":n>0?"positive":n<0?"negative":"neutral",signed=n=>'<span class="'+cls(n)+'">'+fmt(n)+'</span>';
 function rows(a){return(store?.assets?.[a]?.rows||[]).filter(x=>x.total!=null).slice().sort((x,y)=>x.date.localeCompare(y.date))}
