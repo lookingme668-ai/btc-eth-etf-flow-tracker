@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>BTC & ETH ETF Flow Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <div class="eyebrow">DIGITAL ASSET · INSTITUTIONAL FLOWS</div>
+    <h1>BTC & ETH ETF 资金流监控</h1>
+    <p>美国现货 ETF 每日净申购与赎回 · 单位：百万美元（US$M）</p>
+  </div>
+  <div class="status"><span class="dot"></span><span id="status">正在读取数据</span><button id="refresh">刷新</button></div>
+</header>
+<main>
+  <section class="metrics" id="metrics">
+    <article class="metric"><span>BTC 最新交易日净流入</span><strong id="btcLatest">—</strong><small id="btcDate">等待数据</small></article>
+    <article class="metric"><span>ETH 最新交易日净流入</span><strong id="ethLatest">—</strong><small id="ethDate">等待数据</small></article>
+    <article class="metric"><span>BTC 近 5 个交易日</span><strong id="btc5">—</strong><small>按已发布交易日统计</small></article>
+    <article class="metric"><span>ETH 近 5 个交易日</span><strong id="eth5">—</strong><small>按已发布交易日统计</small></article>
+  </section>
+  <nav class="tabs">
+    <button class="tab active" data-asset="BTC">BTC ETF</button>
+    <button class="tab" data-asset="ETH">ETH ETF</button>
+  </nav>
+  <section class="panel">
+    <div class="panel-head">
+      <div><h2 id="tableTitle">BTC ETF 每日资金流</h2><p>正数代表净流入，负数代表净流出；空白代表尚未公布，不按 0 计算。</p></div>
+      <div class="periods"><button class="period active" data-days="10">10 日</button><button class="period" data-days="30">30 日</button><button class="period" data-days="90">90 日</button><button class="period" data-days="all">全部</button></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>日期</th><th>基金明细合计</th><th>每日净流量</th><th>方向</th></tr></thead><tbody id="flowRows"><tr><td colspan="4" class="empty">数据载入中…</td></tr></tbody></table></div>
+    <div class="source-line">数据来源：<a href="https://farside.co.uk/btc/" target="_blank" rel="noreferrer">Farside BTC</a> · <a href="https://farside.co.uk/eth/" target="_blank" rel="noreferrer">Farside ETH</a> · <span id="updated">更新时间：—</span></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><h2 id="fundTitle">BTC 各 ETF 最新交易日明细</h2><p>仅展示来源表中有明确数值的基金。</p></div></div>
+    <div class="fund-grid" id="fundGrid"><div class="empty">等待数据…</div></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><h2>滚动资金汇总</h2><p>只统计已公布的完整净流量记录。</p></div></div>
+    <div class="summary-grid" id="rolling"></div>
+  </section>
+  <footer>说明：ETF 资金流是按美国交易日统计的每日数据，不是逐笔实时成交。Farside 数据可能修订；本页面仅作信息追踪，不构成投资建议。</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
