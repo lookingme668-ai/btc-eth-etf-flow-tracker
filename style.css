@@ -173,3 +173,14 @@ td.missing{text-align:center;color:#52647b}
 .flow-table thead tr:first-child th.btc-head{background:rgba(57,214,161,.075)!important;color:#39d6a1!important}
 .flow-table thead tr:first-child th.eth-head{background:rgba(124,174,255,.085)!important;color:#7caeff!important}
 .flow-table tbody td.detail-cell{text-align:center!important;font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* Align each Daily Net Flow heading with the right edge of its numeric values */
+.flow-table thead tr:nth-child(2) th:nth-child(1),
+.flow-table thead tr:nth-child(2) th:nth-child(4){
+  text-align:right!important;
+  padding-right:10px!important;
+}
+.flow-table tbody td.net-cell{
+  text-align:right!important;
+  padding-right:10px!important;
+}
