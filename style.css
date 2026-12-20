@@ -61,3 +61,26 @@ td.missing{text-align:center;color:#52647b}
 .flow-bar:hover{filter:brightness(1.4)}
 @media(max-width:760px){.chart-head{align-items:flex-start;flex-direction:column}.chart-controls{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){.flow-bar{animation:none!important;transition:none!important}}
+
+/* ETF flow candlestick chart */
+.candle-stage{position:relative;overflow-x:auto;overflow-y:hidden;touch-action:pan-x}
+.candle-svg{min-width:760px;display:block}
+.candle-wick{stroke-width:1.6;vector-effect:non-scaling-stroke}
+.candle-body{transform-box:fill-box;transform-origin:center;cursor:crosshair;stroke:rgba(255,255,255,.14);stroke-width:.6;vector-effect:non-scaling-stroke}
+.candle-hit{cursor:crosshair}
+.candle.is-active .candle-body{filter:brightness(1.35);stroke:#fff;stroke-width:1.2}
+.candle-crosshair{stroke:#d7e4f5;stroke-width:1;stroke-dasharray:4 4;opacity:.7;pointer-events:none;vector-effect:non-scaling-stroke}
+.candle-tooltip{position:fixed;z-index:1000;width:310px;max-height:min(520px,75vh);overflow:auto;padding:13px 14px;background:#101c2d;border:1px solid #38506e;border-radius:11px;box-shadow:0 16px 44px rgba(0,0,0,.48);pointer-events:none;font-size:12px}
+.candle-tooltip[hidden]{display:none}
+.tip-head,.tip-fund,.tip-stats span{display:flex;justify-content:space-between;gap:12px}
+.tip-head{color:#dbe7f6}.tip-head span,.tip-caption,.tip-funds-title small{color:var(--muted)}
+.tip-total{font-size:23px;font-weight:800;margin-top:8px;font-variant-numeric:tabular-nums}
+.tip-caption{font-size:11px;margin-top:-2px}
+.tip-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px;color:#9fb0c5}
+.tip-stats b{color:#e5edf7;text-align:right}
+.tip-divider{height:1px;background:var(--line);margin:11px 0}
+.tip-funds-title{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+.tip-fund{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06);font-variant-numeric:tabular-nums}
+.tip-fund span{color:#aebed1}.tip-empty{color:var(--muted);padding:8px 0}
+.candle-note{font-size:11px;color:var(--muted);margin:10px 2px 2px;line-height:1.6}
+@media(max-width:520px){.candle-tooltip{width:min(310px,calc(100vw - 20px));font-size:11px}.tip-total{font-size:20px}}
