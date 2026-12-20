@@ -202,6 +202,6 @@ td.missing{text-align:center;color:#52647b}
 .metrics .eth-latest-metric{background:linear-gradient(135deg,rgba(124,174,255,.13),rgba(20,34,56,.96) 72%);border-color:rgba(124,174,255,.34)}
 .metrics .eth-latest-metric:before{background:#7caeff}
 .metrics .latest-metric>span{font-weight:700;color:#dce8f7}
-.metrics .latest-metric>strong{font-size:29px;margin:13px 0 6px;text-shadow:0 0 18px currentColor}
+.metrics .latest-metric>strong{font-size:36px;line-height:1.2;margin:13px 0 7px;font-weight:900;text-shadow:0 0 18px currentColor}
 .metrics .latest-metric>small{font-size:12px;color:#b8c8dc}
-@media(max-width:520px){.metrics .latest-metric>strong{font-size:22px}}
+@media(max-width:520px){.metrics .latest-metric>strong{font-size:27px}}
