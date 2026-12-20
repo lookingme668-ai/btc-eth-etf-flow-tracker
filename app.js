@@ -7,6 +7,7 @@ function rows(a){return(store?.assets?.[a]?.rows||[]).filter(x=>x.total!=null).s
 function check(r){if(!r||r.fund_total==null)return null;return Number((r.fund_total-r.total).toFixed(1))}
 function render(){const data={BTC:rows("BTC"),ETH:rows("ETH")};
 for(const a of ["BTC","ETH"]){let rs=data[a],k=a.toLowerCase(),last=rs.at(-1),five=rs.slice(-5),sum=five.length===5?five.reduce((s,x)=>s+x.total,0):null;$(k+"Latest").innerHTML='<span class="latest-value '+cls(last?.total??null)+'" style="color:'+(a==="BTC"?"#39d6a1":"#7caeff")+'!important;font-size:28px!important;font-weight:800;line-height:1.2;display:inline">'+fmt(last?.total??null)+'</span>';$(k+"Date").textContent=(last?last.date+" · ":"")+"约 "+money(last?.total??null);$(k+"5").innerHTML=signed(sum);$(k+"5Note").textContent=money(sum)+" · 最近5个完整交易日"}
+const flow5={};for(const a of ["BTC","ETH"]){const rr=data[a].slice(-5),total=rr.length===5?rr.reduce((s,x)=>s+x.total,0):null;flow5[a]=total;const k=a.toLowerCase(),el=$(k+"FlowDirection");if(el){el.textContent=total==null?"样本不足":total>0?"净流入":total<0?"净流出":"接近持平";el.className=total==null?"neutral":total>0?"positive":total<0?"negative":"neutral";$(k+"FlowAmount").textContent=money(total)+" · 最近5个完整交易日";}}const relation=$("flowDivergence");if(relation){const b=flow5.BTC,e=flow5.ETH;let label="样本不足",note="需要 BTC 与 ETH 各自至少5个完整交易日";if(b!=null&&e!=null){label=b*e<0?"资金方向分化":b>0&&e>0?"同步净流入":b<0&&e<0?"同步净流出":"资金方向接近中性";note="BTC "+money(b)+" · ETH "+money(e);}relation.textContent=label;relation.className=b==null||e==null?"neutral":b*e<0?"warning":b>0&&e>0?"positive":b<0&&e<0?"negative":"neutral";$("flowDivergenceNote").textContent=note;}
 let maps={BTC:new Map(data.BTC.map(r=>[r.date,r])),ETH:new Map(data.ETH.map(r=>[r.date,r]))},dates=[...new Set([...maps.BTC.keys(),...maps.ETH.keys()])].sort();if(days!=="all")dates=dates.slice(-Number(days));const latestDate=dates.at(-1);let html="";
 for(let d of dates.reverse()){
  const isLatest=d===latestDate;
@@ -85,7 +86,8 @@ async function load(){
   if(!payload)throw lastError||new Error("数据文件无法读取");
   store=payload;render();
   $("status").textContent="数据已载入 · BTC与ETH同屏";
-  $("updated").textContent="数据更新时间："+(store.updated_at||"—")+" · 来源："+(store.source||"—");
+  $("updated").textContent="数据抓取时间："+(store.updated_at||"—")+" · 来源："+(store.source||"—");
+  const freshness=$("freshnessStatus");if(freshness){const stamp=Date.parse(store.updated_at||"");const age=Number.isFinite(stamp)?(Date.now()-stamp)/3600000:Infinity;freshness.textContent=age<=36?"数据抓取正常":age<=72?"数据可能延迟":"数据更新较旧";freshness.className="freshness-pill "+(age<=36?"fresh":age<=72?"stale":"old");}
   $("sourceNote").textContent=store.source_note||"";
  }catch(error){
   $("status").textContent="数据读取失败";
