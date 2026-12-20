@@ -193,3 +193,15 @@ td.missing{text-align:center;color:#52647b}
 .flow-table tbody tr.latest-row td.detail-cell,.flow-table tbody tr.latest-row td.check-cell{font-weight:700;color:#e5eefb}
 .flow-table tbody tr.latest-row td.check-cell.positive{color:#39d6a1!important}
 .flow-table tbody tr.latest-row td.check-cell.negative{color:#ff7185!important}
+
+/* Emphasize the two latest daily-flow KPI cards at the top of the dashboard */
+.metrics .latest-metric{position:relative;overflow:hidden;padding:19px 18px 17px}
+.metrics .latest-metric:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px}
+.metrics .btc-latest-metric{background:linear-gradient(135deg,rgba(57,214,161,.12),rgba(20,34,56,.96) 72%);border-color:rgba(57,214,161,.32)}
+.metrics .btc-latest-metric:before{background:#39d6a1}
+.metrics .eth-latest-metric{background:linear-gradient(135deg,rgba(124,174,255,.13),rgba(20,34,56,.96) 72%);border-color:rgba(124,174,255,.34)}
+.metrics .eth-latest-metric:before{background:#7caeff}
+.metrics .latest-metric>span{font-weight:700;color:#dce8f7}
+.metrics .latest-metric>strong{font-size:29px;margin:13px 0 6px;text-shadow:0 0 18px currentColor}
+.metrics .latest-metric>small{font-size:12px;color:#b8c8dc}
+@media(max-width:520px){.metrics .latest-metric>strong{font-size:22px}}
