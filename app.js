@@ -7,14 +7,15 @@ function rows(a){return(store?.assets?.[a]?.rows||[]).filter(x=>x.total!=null).s
 function check(r){if(!r||r.fund_total==null)return null;return Number((r.fund_total-r.total).toFixed(1))}
 function render(){const data={BTC:rows("BTC"),ETH:rows("ETH")};
 for(const a of ["BTC","ETH"]){let rs=data[a],k=a.toLowerCase(),last=rs.at(-1),five=rs.slice(-5),sum=five.length===5?five.reduce((s,x)=>s+x.total,0):null;$(k+"Latest").innerHTML=signed(last?.total??null);$(k+"Date").textContent=(last?last.date+" · ":"")+"约 "+money(last?.total??null);$(k+"5").innerHTML=signed(sum);$(k+"5Note").textContent=money(sum)+" · 最近5个完整交易日"}
-let maps={BTC:new Map(data.BTC.map(r=>[r.date,r])),ETH:new Map(data.ETH.map(r=>[r.date,r]))},dates=[...new Set([...maps.BTC.keys(),...maps.ETH.keys()])].sort();if(days!=="all")dates=dates.slice(-Number(days));let html="";
+let maps={BTC:new Map(data.BTC.map(r=>[r.date,r])),ETH:new Map(data.ETH.map(r=>[r.date,r]))},dates=[...new Set([...maps.BTC.keys(),...maps.ETH.keys()])].sort();if(days!=="all")dates=dates.slice(-Number(days));const latestDate=dates.at(-1);let html="";
 for(let d of dates.reverse()){
- html+='<tr><td class="date-cell">'+d+'</td>';
+ const isLatest=d===latestDate;
+ html+='<tr class="'+(isLatest?"latest-row":"")+'"><td class="date-cell">'+d+'</td>';
  for(let a of ["BTC","ETH"]){
   let r=maps[a].get(d);
   if(!r){html+='<td class="missing">—</td><td class="missing">—</td><td class="missing">—</td>';continue}
   let delta=check(r),state=delta==null?"待核对":Math.abs(delta)<=.11?"✓ 一致":"! 差额 "+fmt(delta);
-  html+='<td class="net-cell '+cls(r.total)+'"><strong>'+fmt(r.total)+'</strong><small>'+(r.total>0?"净流入":r.total<0?"净流出":"持平")+'</small></td><td class="detail-cell">'+(r.fund_total==null?"待更新":fmt(r.fund_total))+'</td><td class="check-cell '+(delta==null?"neutral":Math.abs(delta)<=.11?"positive":"negative")+'">'+state+'</td>';
+  html+='<td class="net-cell '+cls(r.total)+(isLatest?" latest-net":"")+'"><strong>'+fmt(r.total)+'</strong><small>'+(r.total>0?"净流入":r.total<0?"净流出":"持平")+'</small></td><td class="detail-cell">'+(r.fund_total==null?"待更新":fmt(r.fund_total))+'</td><td class="check-cell '+(delta==null?"neutral":Math.abs(delta)<=.11?"positive":"negative")+'">'+state+'</td>';
  }
  html+='</tr>';
 }
