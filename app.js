@@ -3,13 +3,14 @@ const $=id=>document.getElementById(id);
 const fmt=n=>n===null||n===undefined?"待更新":(n>0?"+":"")+Number(n).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1});
 const cls=n=>n===null||n===undefined?"neutral":n>0?"positive":n<0?"negative":"neutral";
 const signed=n=>'<span class="'+cls(n)+'">'+fmt(n)+'</span>';
+const fullUsd=n=>n===null||n===undefined?"待更新":(n>0?"+":n<0?"−":"")+"$"+Math.round(Math.abs(n)*1000000).toLocaleString("en-US");
 function rowsFor(a){return (store?.assets?.[a]?.rows||[]).filter(x=>x.total!==null&&x.total!==undefined).slice().sort((a,b)=>a.date.localeCompare(b.date))}
 function reconcile(row){if(!row||row.fund_total===null||row.fund_total===undefined)return {ok:null,delta:null};const delta=Number((row.fund_total-row.total).toFixed(1));return {ok:Math.abs(delta)<=0.11,delta}}
 function streak(rows){if(!rows.length)return {direction:"暂无",count:0};const sign=Math.sign(rows[rows.length-1].total);if(!sign)return {direction:"持平",count:0};let count=0;for(let i=rows.length-1;i>=0&&Math.sign(rows[i].total)===sign;i--)count++;return {direction:sign>0?"连续净流入":"连续净流出",count}}
 function trend(rows){const recent=rows.slice(-5),prior=rows.slice(-10,-5);if(recent.length<5||prior.length<5)return {label:"样本不足",delta:null,now:null,prior:null};const now=recent.reduce((s,x)=>s+x.total,0),before=prior.reduce((s,x)=>s+x.total,0),delta=now-before;return {label:delta>0.05?"较前5日改善":delta< -0.05?"较前5日恶化":"与前5日接近",delta,now,prior:before}}
 function render(){
  const btc=rowsFor("BTC"),eth=rowsFor("ETH");
- [["BTC",btc],["ETH",eth]].forEach(([a,rs])=>{const latest=rs[rs.length-1],last5=rs.slice(-5);$(a.toLowerCase()+"Latest").innerHTML=latest?signed(latest.total):"—";$(a.toLowerCase()+"Date").textContent=latest?latest.date:"暂无完整记录";$(a.toLowerCase()+"5").innerHTML=last5.length===5?signed(last5.reduce((s,x)=>s+x.total,0)):"—"});
+ [["BTC",btc],["ETH",eth]].forEach(([a,rs])=>{const latest=rs[rs.length-1],last5=rs.slice(-5);$(a.toLowerCase()+"Latest").innerHTML=latest?signed(latest.total):"—";$(a.toLowerCase()+"Date").textContent=latest?latest.date+" · "+fullUsd(latest.total):"暂无完整记录";const sum5=last5.length===5?last5.reduce((s,x)=>s+x.total,0):null;$(a.toLowerCase()+"5").innerHTML=sum5===null?"—":signed(sum5);$(a.toLowerCase()+"5Note").textContent=sum5===null?"US$M · 最近5个完整交易日":fullUsd(sum5)+" · 最近5个完整交易日"});
  const all=rowsFor(asset),latest=all[all.length-1],funds=latest?.funds||{};
  $("tableTitle").textContent=asset+" ETF 每日资金流";$("fundTitle").textContent=asset+" 各 ETF 最新交易日明细";
  const view=days==="all"?all:all.slice(-Number(days));
