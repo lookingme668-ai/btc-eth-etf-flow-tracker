@@ -1,5 +1,10 @@
 name: Update ETF flows
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_flows.py"
+      - ".github/workflows/update-flows.yml"
   schedule:
     - cron: "15,45 12-23 * * 1-5"
   workflow_dispatch:
@@ -17,8 +22,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: pip install pandas lxml html5lib cloudscraper
-      - name: Fetch Farside BTC and ETH flows
+        run: pip install
+      - name: Fetch ETF flow data
         run: python scripts/update_flows.py
       - name: Commit updated data
         run: |
