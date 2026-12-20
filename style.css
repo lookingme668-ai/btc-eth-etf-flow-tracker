@@ -161,3 +161,9 @@ td.missing{text-align:center;color:#52647b}
 .candle-tooltip::-webkit-scrollbar{width:9px}
 .candle-tooltip::-webkit-scrollbar-track{background:#152238;border-radius:8px}
 .candle-tooltip::-webkit-scrollbar-thumb{background:#607895;border:2px solid #152238;border-radius:8px}
+
+/* Asset labels sit directly above their own daily net-flow columns */
+.flow-table thead tr:first-child th.asset-head{width:auto!important;text-align:center!important;vertical-align:middle!important;padding:12px 6px!important;border-bottom:2px solid currentColor!important}
+.flow-table thead tr:first-child th.asset-spacer{background:transparent!important;border-bottom:0!important;padding:0!important}
+.flow-table thead tr:first-child th.btc-head{background:rgba(57,214,161,.075)!important}
+.flow-table thead tr:first-child th.eth-head{background:rgba(124,174,255,.085)!important}
