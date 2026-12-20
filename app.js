@@ -47,6 +47,7 @@ function drawFlowChart(data){
   out+='</svg></div>';
  });
  $("trendChart").innerHTML=out+'<div id="candleTooltip" class="candle-tooltip" hidden></div><p class="candle-note">说明：每日数据没有真实开盘、最高、最低、收盘价。本图以 0 为开盘、当日总净流量为收盘；影线表示基金净流入总额与净流出总额的范围，仅展示资金分布，不代表盘中价格波动。</p>';
+ const tipNode=$("candleTooltip");document.body.appendChild(tipNode);tipNode.addEventListener("wheel",e=>{e.preventDefault();tipNode.scrollTop+=e.deltaY},{passive:false});tipNode.addEventListener("pointerdown",e=>e.stopPropagation());
  selected.forEach(asset=>{
   const rs=data[asset].slice(-limit),svg=[...$("trendChart").querySelectorAll(".candle-svg")].find(x=>x.getAttribute("aria-label").startsWith(asset+" "));
   if(!svg)return;const tooltip=$("candleTooltip"),cross=svg.querySelector(".candle-crosshair");
@@ -59,8 +60,7 @@ function drawFlowChart(data){
    const hit=g.querySelector(".candle-hit"),x=hit?Number(hit.getAttribute("x"))+Number(hit.getAttribute("width"))/2:0;cross.setAttribute("x1",x);cross.setAttribute("x2",x);cross.style.display="";
    svg.querySelectorAll(".candle").forEach(c=>c.classList.toggle("is-active",c===g));
   };
-  tooltip.addEventListener("pointerleave",()=>{tooltip.hidden=true;cross.style.display="none";svg.querySelectorAll(".candle").forEach(c=>c.classList.remove("is-active"))});
-  svg.querySelectorAll(".candle").forEach(g=>{g.addEventListener("pointerenter",e=>show(g,e));g.addEventListener("pointermove",e=>show(g,e));g.addEventListener("pointerleave",e=>{if(e.relatedTarget===tooltip||tooltip.contains(e.relatedTarget))return;tooltip.hidden=true;cross.style.display="none";g.classList.remove("is-active")});g.addEventListener("focus",e=>show(g,e));g.addEventListener("blur",()=>{tooltip.hidden=true;cross.style.display="none";g.classList.remove("is-active")})});
+  svg.querySelectorAll(".candle").forEach(g=>{g.addEventListener("pointerenter",e=>show(g,e));g.addEventListener("pointermove",e=>show(g,e));g.addEventListener("focus",e=>show(g,e));g.addEventListener("blur",()=>{tooltip.hidden=true;cross.style.display="none";g.classList.remove("is-active")})});
  });
  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(!reduce)$("trendChart").querySelectorAll(".candle-body").forEach((c,i)=>c.animate([{transform:"scaleY(.04)",opacity:.25},{transform:"scaleY(1)",opacity:1}],{duration:650,delay:Math.min(i*5,350),easing:"cubic-bezier(.2,.75,.25,1)",fill:"both"}));
