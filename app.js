@@ -8,8 +8,17 @@ function check(r){if(!r||r.fund_total==null)return null;return Number((r.fund_to
 function render(){const data={BTC:rows("BTC"),ETH:rows("ETH")};
 for(const a of ["BTC","ETH"]){let rs=data[a],k=a.toLowerCase(),last=rs.at(-1),five=rs.slice(-5),sum=five.length===5?five.reduce((s,x)=>s+x.total,0):null;$(k+"Latest").innerHTML=signed(last?.total??null);$(k+"Date").textContent=(last?last.date+" · ":"")+"约 "+money(last?.total??null);$(k+"5").innerHTML=signed(sum);$(k+"5Note").textContent=money(sum)+" · 最近5个完整交易日"}
 let maps={BTC:new Map(data.BTC.map(r=>[r.date,r])),ETH:new Map(data.ETH.map(r=>[r.date,r]))},dates=[...new Set([...maps.BTC.keys(),...maps.ETH.keys()])].sort();if(days!=="all")dates=dates.slice(-Number(days));let html="";
-for(let d of dates.reverse())for(let a of ["BTC","ETH"]){let r=maps[a].get(d);if(!r)continue;let delta=check(r),ok=delta==null?"待核对":Math.abs(delta)<=.11?"一致":"差额 "+fmt(delta);html+='<tr><td>'+d+'</td><td><b>'+a+'</b></td><td>'+(r.fund_total==null?"待更新":fmt(r.fund_total))+'</td><td>'+signed(r.total)+'</td><td class="'+cls(r.total)+'">'+(r.total>0?"净流入":r.total<0?"净流出":"持平")+'</td><td class="'+(delta==null?"neutral":Math.abs(delta)<=.11?"positive":"negative")+'">'+ok+'</td></tr>'}
-$("flowRows").innerHTML=html||'<tr><td colspan="6" class="empty">暂无记录</td></tr>';
+for(let d of dates.reverse()){
+ html+='<tr><td class="date-cell">'+d+'</td>';
+ for(let a of ["BTC","ETH"]){
+  let r=maps[a].get(d);
+  if(!r){html+='<td>—</td><td>—</td><td>—</td><td>—</td>';continue}
+  let delta=check(r),ok=delta==null?"待核对":Math.abs(delta)<=.11?"一致":"差额 "+fmt(delta);
+  html+='<td>'+(r.fund_total==null?"待更新":fmt(r.fund_total))+'</td><td>'+signed(r.total)+'</td><td class="'+cls(r.total)+'">'+(r.total>0?"净流入":r.total<0?"净流出":"持平")+'</td><td class="'+(delta==null?"neutral":Math.abs(delta)<=.11?"positive":"negative")+'">'+ok+'</td>';
+ }
+ html+='</tr>';
+}
+$("flowRows").innerHTML=html||'<tr><td colspan="9" class="empty">暂无记录</td></tr>';
 for(let a of ["BTC","ETH"]){let k=a.toLowerCase(),rs=data[a],last=rs.at(-1),sgn=rs.length?Math.sign(last.total):0,n=0;for(let i=rs.length-1;i>=0&&Math.sign(rs[i].total)===sgn&&sgn!==0;i--)n++;let recent=rs.slice(-5),prior=rs.slice(-10,-5),rSum=recent.length===5?recent.reduce((s,x)=>s+x.total,0):null,pSum=prior.length===5?prior.reduce((s,x)=>s+x.total,0):null,delta=rSum==null||pSum==null?null:rSum-pSum,c=check(last);
 $(k+"Streak").innerHTML='<span>'+a+' 连续方向</span><strong>'+(n?n+" 个交易日":"—")+'</strong><span>'+(sgn>0?"连续净流入":sgn<0?"连续净流出":"暂无")+'</span>';
 $(k+"Trend").innerHTML='<span>'+a+' 近5日对比前5日</span><strong class="'+cls(delta)+'">'+(delta==null?"样本不足":delta>.05?"较前5日改善":delta<-.05?"较前5日恶化":"与前5日接近")+'</strong><span>'+(delta==null?"需要至少10个交易日":"近5日 "+fmt(rSum)+" · 前5日 "+fmt(pSum))+'</span>';
