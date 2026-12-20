@@ -184,3 +184,12 @@ td.missing{text-align:center;color:#52647b}
   text-align:right!important;
   padding-right:10px!important;
 }
+
+/* Latest available trading day emphasis */
+.flow-table tbody tr.latest-row td{background:linear-gradient(90deg,rgba(124,174,255,.095),rgba(124,174,255,.035))!important;border-top:1px solid rgba(124,174,255,.32);border-bottom:1px solid rgba(124,174,255,.32)}
+.flow-table tbody tr.latest-row td:first-child{box-shadow:inset 3px 0 0 rgba(124,174,255,.75);color:#f4f8ff;font-weight:800}
+.flow-table tbody tr.latest-row td.net-cell strong{font-size:16px;font-weight:850;letter-spacing:.15px;text-shadow:0 0 14px currentColor}
+.flow-table tbody tr.latest-row td.net-cell small{font-size:10px;font-weight:750;opacity:1}
+.flow-table tbody tr.latest-row td.detail-cell,.flow-table tbody tr.latest-row td.check-cell{font-weight:700;color:#e5eefb}
+.flow-table tbody tr.latest-row td.check-cell.positive{color:#39d6a1!important}
+.flow-table tbody tr.latest-row td.check-cell.negative{color:#ff7185!important}
