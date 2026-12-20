@@ -29,24 +29,40 @@ $("rolling").innerHTML=["BTC","ETH"].map(a=>'<div class="rolling-asset"><b>'+a+'
 drawFlowChart(data);
 }
 let chartAsset="BOTH",chartDays="30";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function gross(r){const vals=Object.values(r.funds||{}).filter(v=>v!=null).map(Number);return vals.length?{high:vals.filter(v=>v>0).reduce((s,v)=>s+v,0),low:vals.filter(v=>v<0).reduce((s,v)=>s+v,0)}:{high:Math.max(0,r.total||0),low:Math.min(0,r.total||0)}}
 function drawFlowChart(data){
  const selected=chartAsset==="BOTH"?["BTC","ETH"]:[chartAsset],limit=chartDays==="all"?9999:Number(chartDays),colors={BTC:"#39d6a1",ETH:"#7caeff"};
- let out='<div class="chart-legend"><span class="positive">■ 净流入</span><span class="negative">■ 净流出</span><span class="neutral">BTC / ETH 各自独立刻度</span></div>';
+ let out='<div class="chart-legend"><span class="positive">● 净流入</span><span class="negative">● 净流出</span><span class="neutral">实体：0 至当日净流量 · 影线：基金总流入 / 总流出</span></div>';
  selected.forEach(asset=>{
-  const rs=data[asset].slice(-limit),W=1000,H=190,L=48,R=16,zero=92,amp=62,PW=W-L-R,max=Math.max(1,...rs.map(r=>Math.abs(r.total))),slot=PW/Math.max(1,rs.length),bw=Math.max(2,Math.min(18,slot*.68));
-  out+='<div class="chart-asset-title"><b style="color:'+colors[asset]+'">'+asset+'</b><span>'+rs.length+' 个交易日 · 每日净流量</span></div><svg class="flow-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+asset+' ETF 每日净资金流">';
-  for(let i=0;i<4;i++){let y=16+i*46;out+='<line class="chart-grid" x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'"/>'}
-  out+='<line class="chart-zero" x1="'+L+'" y1="'+zero+'" x2="'+(W-R)+'" y2="'+zero+'"/>';
+  const rs=data[asset].slice(-limit),W=1100,H=310,L=64,R=22,T=24,B=42,zero=155,PW=W-L-R,PH=zero-T,max=Math.max(1,...rs.map(r=>{const g=gross(r);return Math.max(Math.abs(r.total),Math.abs(g.high),Math.abs(g.low))})),slot=PW/Math.max(1,rs.length),bw=Math.max(5,Math.min(18,slot*.58)),scale=PH/max;
+  out+='<div class="chart-asset-title"><b style="color:'+colors[asset]+'">'+asset+' SPOT ETF</b><span>'+rs.length+' 个交易日 · 单位：百万美元</span></div><div class="candle-stage"><svg class="flow-svg candle-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+asset+' ETF每日资金流蜡烛图">';
+  for(let i=0;i<=4;i++){let y=T+i*(H-T-B)/4;out+='<line class="chart-grid" x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'"/>'}
+  out+='<line class="chart-zero" x1="'+L+'" y1="'+zero+'" x2="'+(W-R)+'" y2="'+zero+'"/><line class="candle-crosshair" x1="0" y1="'+T+'" x2="0" y2="'+(H-B)+'" style="display:none"/>';
   rs.forEach((r,i)=>{
-   const h=Math.max(1,Math.abs(r.total)/max*amp),x=L+i*slot+(slot-bw)/2,y=r.total>=0?zero-h:zero,color=r.total>=0?"#39d6a1":"#ff7185";
-   out+='<rect class="flow-bar" x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+bw.toFixed(2)+'" height="'+h.toFixed(2)+'" rx="2" fill="'+color+'"><title>'+asset+' · '+r.date+' · '+fmt(r.total)+'</title></rect>';
+   const g=gross(r),high=Math.max(g.high,r.total,0),low=Math.min(g.low,r.total,0),x=L+i*slot+slot/2,top=zero-high*scale,bottom=zero-low*scale,closeY=zero-r.total*scale,bodyY=Math.min(zero,closeY),bodyH=Math.max(2,Math.abs(closeY-zero)),color=r.total>=0?"#39d6a1":"#ff7185";
+   out+='<g class="candle" data-index="'+i+'" data-asset="'+asset+'" tabindex="0" role="button" aria-label="'+asset+' '+r.date+' '+fmt(r.total)+'"><line class="candle-wick" x1="'+x.toFixed(2)+'" y1="'+top.toFixed(2)+'" x2="'+x.toFixed(2)+'" y2="'+bottom.toFixed(2)+'" stroke="'+color+'"/><rect class="candle-body" x="'+(x-bw/2).toFixed(2)+'" y="'+bodyY.toFixed(2)+'" width="'+bw.toFixed(2)+'" height="'+bodyH.toFixed(2)+'" rx="1.5" fill="'+color+'"/><rect class="candle-hit" x="'+(x-slot/2).toFixed(2)+'" y="'+T+'" width="'+Math.max(slot,8).toFixed(2)+'" height="'+(H-T-B)+'" fill="transparent"/></g>';
   });
-  [0,Math.floor((rs.length-1)/2),rs.length-1].filter((v,i,a)=>v>=0&&a.indexOf(v)===i).forEach(i=>{if(rs[i])out+='<text class="chart-date" x="'+(L+i*slot+slot/2)+'" y="'+(H-8)+'" text-anchor="middle">'+rs[i].date+'</text>'});
-  out+='</svg>';
+  [0,Math.floor((rs.length-1)/2),rs.length-1].filter((v,i,a)=>v>=0&&a.indexOf(v)===i).forEach(i=>{if(rs[i])out+='<text class="chart-date" x="'+(L+i*slot+slot/2)+'" y="'+(H-12)+'" text-anchor="middle">'+rs[i].date+'</text>'});
+  out+='</svg></div>';
  });
- $("trendChart").innerHTML=out;
+ $("trendChart").innerHTML=out+'<div id="candleTooltip" class="candle-tooltip" hidden></div><p class="candle-note">说明：每日数据没有真实开盘、最高、最低、收盘价。本图以 0 为开盘、当日总净流量为收盘；影线表示基金净流入总额与净流出总额的范围，仅展示资金分布，不代表盘中价格波动。</p>';
+ selected.forEach(asset=>{
+  const rs=data[asset].slice(-limit),svg=[...$("trendChart").querySelectorAll(".candle-svg")].find(x=>x.getAttribute("aria-label").startsWith(asset+" "));
+  if(!svg)return;const tooltip=$("candleTooltip"),cross=svg.querySelector(".candle-crosshair");
+  const show=(g,event)=>{
+   const r=rs[Number(g.dataset.index)];if(!r)return;
+   const funds=Object.entries(r.funds||{}).filter(([,v])=>v!=null).sort((a,b)=>b[1]-a[1]),rows=funds.length?funds.map(([ticker,value])=>'<div class="tip-fund"><span>'+esc(ticker)+'</span><b class="'+cls(value)+'">'+fmt(value)+'</b></div>').join(""):'<div class="tip-empty">该日期暂无逐只基金明细（上游仅提供总额）</div>',delta=check(r),gflow=gross(r);
+   tooltip.innerHTML='<div class="tip-head"><b>'+asset+' SPOT ETF</b><span>'+r.date+'</span></div><div class="tip-total '+cls(r.total)+'">'+fmt(r.total)+'</div><div class="tip-caption">'+(r.total>0?"净流入":r.total<0?"净流出":"净流量持平")+'</div><div class="tip-stats"><span>基金流入合计 <b class="positive">'+fmt(gflow.high)+'</b></span><span>基金流出合计 <b class="negative">'+fmt(gflow.low)+'</b></span><span>基金明细合计 <b>'+fmt(r.fund_total)+'</b></span><span>总额校验 <b class="'+(delta==null?"neutral":Math.abs(delta)<=.11?"positive":"negative")+'">'+(delta==null?"待核对":Math.abs(delta)<=.11?"一致":"差额 "+fmt(delta))+'</b></span></div><div class="tip-divider"></div><div class="tip-funds-title">基金逐项净流量 <small>'+funds.length+' 只基金</small></div>'+rows;
+   tooltip.hidden=false;const px=event.clientX||event.target.getBoundingClientRect().left,py=event.clientY||event.target.getBoundingClientRect().top;
+   tooltip.style.left=Math.min(window.innerWidth-330,Math.max(10,px+16))+"px";tooltip.style.top=Math.min(window.innerHeight-360,Math.max(10,py+14))+"px";
+   const hit=g.querySelector(".candle-hit"),x=hit?Number(hit.getAttribute("x"))+Number(hit.getAttribute("width"))/2:0;cross.setAttribute("x1",x);cross.setAttribute("x2",x);cross.style.display="";
+   svg.querySelectorAll(".candle").forEach(c=>c.classList.toggle("is-active",c===g));
+  };
+  svg.querySelectorAll(".candle").forEach(g=>{g.addEventListener("pointerenter",e=>show(g,e));g.addEventListener("pointermove",e=>show(g,e));g.addEventListener("pointerleave",()=>{tooltip.hidden=true;cross.style.display="none";g.classList.remove("is-active")});g.addEventListener("focus",e=>show(g,e));g.addEventListener("blur",()=>{tooltip.hidden=true;cross.style.display="none";g.classList.remove("is-active")})});
+ });
  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- if(!reduce)$("trendChart").querySelectorAll(".flow-bar").forEach((bar,i)=>bar.animate([{transform:"scaleY(.02)",opacity:.2},{transform:"scaleY(1)",opacity:1}],{duration:700,delay:Math.min(i*8,450),easing:"cubic-bezier(.2,.75,.25,1)",fill:"both"}));
+ if(!reduce)$("trendChart").querySelectorAll(".candle-body").forEach((c,i)=>c.animate([{transform:"scaleY(.04)",opacity:.25},{transform:"scaleY(1)",opacity:1}],{duration:650,delay:Math.min(i*5,350),easing:"cubic-bezier(.2,.75,.25,1)",fill:"both"}));
 }
 document.querySelectorAll(".chart-asset").forEach(b=>b.addEventListener("click",()=>{chartAsset=b.dataset.asset;document.querySelectorAll(".chart-asset").forEach(x=>x.classList.toggle("active",x===b));if(store)drawFlowChart({BTC:rows("BTC"),ETH:rows("ETH")})}));
 document.querySelectorAll(".chart-days").forEach(b=>b.addEventListener("click",()=>{chartDays=b.dataset.chartDays;document.querySelectorAll(".chart-days").forEach(x=>x.classList.toggle("active",x===b));if(store)drawFlowChart({BTC:rows("BTC"),ETH:rows("ETH")})}));
