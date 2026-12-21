@@ -2,6 +2,17 @@ let store=null,days=10;const $=id=>document.getElementById(id);
 const fmt=n=>{if(n==null)return"待更新";const v=Math.abs(Number(n))*1e6;let amount,unit;if(v>=1e8){amount=v/1e8;unit="亿美元"}else{amount=v/1e4;unit="万美元"}return(n>0?"+":n<0?"−":"")+amount.toLocaleString("zh-CN",{maximumFractionDigits:3})+unit};
 const money=fmt;
 
+// ETF ticker display names. Keep the original ticker visible for unambiguous identification.
+const fundNames={
+ BTC:{
+  IBIT:"贝莱德 iShares 比特币信托 ETF",FBTC:"富达 Wise Origin 比特币基金",BRRR:"CoinShares 比特币 ETF（原 Valkyrie）",HODL:"VanEck 比特币 ETF",BITB:"Bitwise 比特币 ETF",BTC:"灰度比特币迷你信托 ETF",BTCO:"景顺 Galaxy 比特币 ETF",EZBC:"富兰克林比特币 ETF",GBTC:"灰度比特币信托 ETF",MSBT:"摩根士丹利比特币信托",TBIT:"21Shares 比特币 ETF（原 ARKB）",BTCW:"WisdomTree 比特币基金"
+ },
+ ETH:{
+  ETH:"灰度以太坊迷你信托 ETF",ETHA:"贝莱德 iShares 以太坊信托 ETF",ETHB:"21Shares Core 以太坊 ETF",ETHE:"灰度以太坊信托 ETF",ETHV:"VanEck 以太坊 ETF",ETHW:"Bitwise 以太坊 ETF",EZET:"富兰克林以太坊 ETF",FETH:"富达以太坊基金",MSSE:"摩根士丹利以太坊信托",QETH:"景顺 Galaxy 以太坊 ETF",TETH:"21Shares 以太坊 ETF"
+ }
+};
+const fundLabel=(asset,ticker)=>fundNames[asset]?.[ticker] ? ticker+" · "+fundNames[asset][ticker] : ticker;
+
 const cls=n=>n==null?"neutral":n>0?"positive":n<0?"negative":"neutral",signed=n=>'<span class="'+cls(n)+'">'+fmt(n)+'</span>';
 function rows(a){return(store?.assets?.[a]?.rows||[]).filter(x=>x.total!=null).slice().sort((x,y)=>x.date.localeCompare(y.date))}
 function check(r){if(!r||r.fund_total==null)return null;return Number((r.fund_total-r.total).toFixed(1))}
@@ -25,7 +36,7 @@ for(let a of ["BTC","ETH"]){let k=a.toLowerCase(),rs=data[a],last=rs.at(-1),sgn=
 $(k+"Streak").innerHTML='<span>'+a+' 连续方向</span><strong>'+(n?n+" 个交易日":"—")+'</strong><span>'+(sgn>0?"连续净流入":sgn<0?"连续净流出":"暂无")+'</span>';
 $(k+"Trend").innerHTML='<span>'+a+' 近5日对比前5日</span><strong class="'+cls(delta)+'">'+(delta==null?"样本不足":delta>.05?"较前5日改善":delta<-.05?"较前5日恶化":"与前5日接近")+'</strong><span>'+(delta==null?"需要至少10个交易日":"近5日 "+fmt(rSum)+" · 前5日 "+fmt(pSum))+'</span>';
 $(k+"Check").innerHTML='<span>'+a+' 最新日校验</span><strong class="'+(c==null?"neutral":Math.abs(c)<=.11?"positive":"negative")+'">'+(c==null?"待核对":Math.abs(c)<=.11?"总额与明细一致":"发现数据差异")+'</strong><span>'+(c==null?"暂无基金明细":"差额 "+fmt(c))+'</span>';
-let funds=Object.entries(last?.funds||{}).filter(([,v])=>v!=null).sort((x,y)=>y[1]-x[1]);$(k+"Funds").innerHTML=funds.map(([name,v])=>'<div class="rank-row"><span>'+name+'</span><strong class="'+cls(v)+'">'+fmt(v)+'</strong></div>').join("")||'<div class="empty">暂无基金明细</div>';
+let funds=Object.entries(last?.funds||{}).filter(([,v])=>v!=null).sort((x,y)=>y[1]-x[1]);$(k+"Funds").innerHTML=funds.map(([name,v])=>'<div class="rank-row"><span>'+esc(fundLabel(a,name))+'</span><strong class="'+cls(v)+'">'+fmt(v)+'</strong></div>').join("")||'<div class="empty">暂无基金明细</div>';
 }
 $("rolling").innerHTML=["BTC","ETH"].map(a=>'<div class="rolling-asset"><b>'+a+'</b>'+[5,10,30,90].map(n=>{let rs=data[a].slice(-n),v=rs.length===n?rs.reduce((s,x)=>s+x.total,0):null;return'<div><span>近'+n+'日</span><strong class="'+cls(v)+'">'+money(v)+'</strong></div>'}).join("")+'</div>').join("");
 drawFlowChart(data);
@@ -55,7 +66,7 @@ function drawFlowChart(data){
   if(!svg)return;const tooltip=$("candleTooltip"),cross=svg.querySelector(".candle-crosshair");
   const show=(g,event)=>{
    const r=rs[Number(g.dataset.index)];if(!r)return;
-   const funds=Object.entries(r.funds||{}).filter(([,v])=>v!=null).sort((a,b)=>b[1]-a[1]),rows=funds.length?funds.map(([ticker,value])=>'<div class="tip-fund"><span>'+esc(ticker)+'</span><b class="'+cls(value)+'">'+fmt(value)+'</b></div>').join(""):'<div class="tip-empty">该日期暂无逐只基金明细（上游仅提供总额）</div>',delta=check(r),gflow=gross(r);
+   const funds=Object.entries(r.funds||{}).filter(([,v])=>v!=null).sort((a,b)=>b[1]-a[1]),rows=funds.length?funds.map(([ticker,value])=>'<div class="tip-fund"><span>'+esc(fundLabel(asset,ticker))+'</span><b class="'+cls(value)+'">'+fmt(value)+'</b></div>').join(""):'<div class="tip-empty">该日期暂无逐只基金明细（上游仅提供总额）</div>',delta=check(r),gflow=gross(r);
    tooltip.innerHTML='<div class="tip-head"><b>'+asset+' SPOT ETF</b><span>'+r.date+'</span></div><div class="tip-total '+cls(r.total)+'">'+fmt(r.total)+'</div><div class="tip-caption">'+(r.total>0?"净流入":r.total<0?"净流出":"净流量持平")+'</div><div class="tip-stats"><span>基金流入合计 <b class="positive">'+fmt(gflow.high)+'</b></span><span>基金流出合计 <b class="negative">'+fmt(gflow.low)+'</b></span><span>基金明细合计 <b>'+fmt(r.fund_total)+'</b></span><span>总额校验 <b class="'+(delta==null?"neutral":Math.abs(delta)<=.11?"positive":"negative")+'">'+(delta==null?"待核对":Math.abs(delta)<=.11?"一致":"差额 "+fmt(delta))+'</b></span></div><div class="tip-divider"></div><div class="tip-funds-title">基金逐项净流量 <small>'+funds.length+' 只基金</small></div>'+rows;
    tooltip.hidden=false;const px=event.clientX||event.target.getBoundingClientRect().left,py=event.clientY||event.target.getBoundingClientRect().top;
    tooltip.style.left=Math.min(window.innerWidth-286,Math.max(10,px+14))+"px";tooltip.style.top=Math.min(window.innerHeight-tooltip.offsetHeight-10,Math.max(10,py+12))+"px";
