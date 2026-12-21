@@ -1,14 +1,10 @@
 {
   "quality": {
     "BTC": {
-      "checked_rows": 120,
-      "missing_detail_rows": 634,
-      "mismatch_count": 10,
+      "checked_rows": 119,
+      "missing_detail_rows": 635,
+      "mismatch_count": 9,
       "recent_mismatches": [
-        {
-          "date": "2026-07-01",
-          "delta": 1.361
-        },
         {
           "date": "2026-07-20",
           "delta": -0.119
@@ -48,8 +44,8 @@
       ]
     },
     "ETH": {
-      "checked_rows": 120,
-      "missing_detail_rows": 496,
+      "checked_rows": 119,
+      "missing_detail_rows": 497,
       "mismatch_count": 1,
       "recent_mismatches": [
         {
@@ -59,7 +55,7 @@
       ]
     }
   },
-  "updated_at": "2026-12-20T19:48:21+00:00",
+  "updated_at": "2026-12-21T21:02:13+00:00",
   "source": "CoinBoss public ETF flow API",
   "source_note": "Daily totals and fund breakdowns are relayed from a public third-party ETF flow dataset. Values may be revised by the upstream provider. The workflow validates dates, duplicate rows, numeric values and history regression; fund-detail differences are flagged, not silently overwritten.",
   "assets": {
@@ -3875,22 +3871,8 @@
         {
           "date": "2026-07-01",
           "total": -296.0,
-          "fund_total": -294.639,
-          "funds": {
-            "ARKB": -39.9,
-            "BITB": 0.0,
-            "BRRR": 0.0,
-            "BTC": 36.3,
-            "BTCO": 5.4,
-            "BTCW": 0.0,
-            "DEFI": 1.361,
-            "EZBC": 3.5,
-            "FBTC": -51.0,
-            "GBTC": -62.8,
-            "HODL": 2.1,
-            "IBIT": -219.4,
-            "MSBT": 29.8
-          }
+          "fund_total": null,
+          "funds": {}
         },
         {
           "date": "2026-07-02",
@@ -9185,19 +9167,8 @@
         {
           "date": "2026-07-01",
           "total": 14.8,
-          "fund_total": 14.8,
-          "funds": {
-            "ETH": -18.5,
-            "ETHA": 36.6,
-            "ETHB": -1.7,
-            "ETHE": 0.0,
-            "ETHV": 0.0,
-            "ETHW": 0.0,
-            "EZET": 0.0,
-            "FETH": -1.6,
-            "QETH": 0.0,
-            "TETH": 0.0
-          }
+          "fund_total": null,
+          "funds": {}
         },
         {
           "date": "2026-07-02",
