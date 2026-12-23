@@ -55,7 +55,7 @@
       ]
     }
   },
-  "updated_at": "2026-12-23T18:57:42+00:00",
+  "updated_at": "2026-12-23T23:43:11+00:00",
   "source": "CoinBoss public ETF flow API",
   "source_note": "Daily totals and fund breakdowns are relayed from a public third-party ETF flow dataset. Values may be revised by the upstream provider. The workflow validates dates, duplicate rows, numeric values and history regression; fund-detail differences are flagged, not silently overwritten.",
   "assets": {
