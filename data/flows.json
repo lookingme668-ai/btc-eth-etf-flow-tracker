@@ -1,7 +1,7 @@
 {
   "quality": {
     "BTC": {
-      "checked_rows": 119,
+      "checked_rows": 120,
       "missing_detail_rows": 637,
       "mismatch_count": 9,
       "recent_mismatches": [
@@ -55,7 +55,7 @@
       ]
     }
   },
-  "updated_at": "2026-12-23T23:43:11+00:00",
+  "updated_at": "2026-12-24T03:43:19+00:00",
   "source": "CoinBoss public ETF flow API",
   "source_note": "Daily totals and fund breakdowns are relayed from a public third-party ETF flow dataset. Values may be revised by the upstream provider. The workflow validates dates, duplicate rows, numeric values and history regression; fund-detail differences are flagged, not silently overwritten.",
   "assets": {
@@ -6189,6 +6189,23 @@
             "IBIT": 8.3,
             "MSBT": 7.2,
             "TBIT": -30.5
+          }
+        },
+        {
+          "date": "2026-12-23",
+          "total": -38.9,
+          "fund_total": -38.9,
+          "funds": {
+            "BITB": 3.3,
+            "BTC": 5.2,
+            "BTCO": -4.7,
+            "BTCW": 0.0,
+            "EZBC": 0.0,
+            "FBTC": 5.1,
+            "GBTC": -39.2,
+            "HODL": 0.0,
+            "MSBT": 0.0,
+            "TBIT": -8.6
           }
         }
       ]
