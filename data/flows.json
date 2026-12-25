@@ -55,7 +55,7 @@
       ]
     }
   },
-  "updated_at": "2026-12-25T03:22:35+00:00",
+  "updated_at": "2026-12-25T18:41:16+00:00",
   "source": "CoinBoss public ETF flow API",
   "source_note": "Daily totals and fund breakdowns are relayed from a public third-party ETF flow dataset. Values may be revised by the upstream provider. The workflow validates dates, duplicate rows, numeric values and history regression; fund-detail differences are flagged, not silently overwritten.",
   "assets": {
@@ -6198,10 +6198,11 @@
         },
         {
           "date": "2026-12-24",
-          "total": 146.0,
-          "fund_total": 146.0,
+          "total": 281.7,
+          "fund_total": 281.7,
           "funds": {
             "BITB": 5.2,
+            "BRRR": 0.0,
             "BTC": 0.0,
             "BTCO": 0.0,
             "BTCW": 0.0,
@@ -6209,6 +6210,7 @@
             "FBTC": 140.8,
             "GBTC": 0.0,
             "HODL": 0.0,
+            "IBIT": 135.7,
             "MSBT": 0.0,
             "TBIT": 0.0
           }
@@ -11353,6 +11355,8 @@
           "fund_total": 36.4,
           "funds": {
             "ETH": 36.4,
+            "ETHA": 0.0,
+            "ETHB": 0.0,
             "ETHE": 0.0,
             "ETHV": 0.0,
             "ETHW": 0.0,
