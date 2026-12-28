@@ -1,8 +1,8 @@
 {
   "quality": {
     "BTC": {
-      "checked_rows": 120,
-      "missing_detail_rows": 638,
+      "checked_rows": 119,
+      "missing_detail_rows": 639,
       "mismatch_count": 9,
       "recent_mismatches": [
         {
@@ -44,8 +44,8 @@
       ]
     },
     "ETH": {
-      "checked_rows": 120,
-      "missing_detail_rows": 500,
+      "checked_rows": 119,
+      "missing_detail_rows": 501,
       "mismatch_count": 1,
       "recent_mismatches": [
         {
@@ -55,7 +55,7 @@
       ]
     }
   },
-  "updated_at": "2026-12-26T02:58:38+00:00",
+  "updated_at": "2026-12-28T22:22:13+00:00",
   "source": "CoinBoss public ETF flow API",
   "source_note": "Daily totals and fund breakdowns are relayed from a public third-party ETF flow dataset. Values may be revised by the upstream provider. The workflow validates dates, duplicate rows, numeric values and history regression; fund-detail differences are flagged, not silently overwritten.",
   "assets": {
@@ -3895,22 +3895,8 @@
         {
           "date": "2026-07-08",
           "total": -84.86,
-          "fund_total": -84.9,
-          "funds": {
-            "ARKB": 0.0,
-            "BITB": 0.0,
-            "BRRR": 0.0,
-            "BTC": 52.8,
-            "BTCO": 0.0,
-            "BTCW": 0.0,
-            "DEFI": 0.0,
-            "EZBC": 0.0,
-            "FBTC": -14.9,
-            "GBTC": -63.7,
-            "HODL": 0.0,
-            "IBIT": -59.1,
-            "MSBT": 0.0
-          }
+          "fund_total": null,
+          "funds": {}
         },
         {
           "date": "2026-07-09",
@@ -9225,19 +9211,8 @@
         {
           "date": "2026-07-08",
           "total": 70.477,
-          "fund_total": 70.5,
-          "funds": {
-            "ETH": 0.0,
-            "ETHA": 0.0,
-            "ETHB": 0.0,
-            "ETHE": 0.0,
-            "ETHV": 1.3,
-            "ETHW": 0.0,
-            "EZET": 0.0,
-            "FETH": 69.2,
-            "QETH": 0.0,
-            "TETH": 0.0
-          }
+          "fund_total": null,
+          "funds": {}
         },
         {
           "date": "2026-07-09",
