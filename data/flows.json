@@ -1,8 +1,8 @@
 {
   "quality": {
     "BTC": {
-      "checked_rows": 120,
-      "missing_detail_rows": 641,
+      "checked_rows": 119,
+      "missing_detail_rows": 642,
       "mismatch_count": 9,
       "recent_mismatches": [
         {
@@ -44,13 +44,13 @@
       ]
     },
     "ETH": {
-      "checked_rows": 120,
-      "missing_detail_rows": 503,
+      "checked_rows": 119,
+      "missing_detail_rows": 504,
       "mismatch_count": 0,
       "recent_mismatches": []
     }
   },
-  "updated_at": "2026-12-31T00:39:58+00:00",
+  "updated_at": "2026-12-31T19:47:24+00:00",
   "source": "CoinBoss public ETF flow API",
   "source_note": "Daily totals and fund breakdowns are relayed from a public third-party ETF flow dataset. Values may be revised by the upstream provider. The workflow validates dates, duplicate rows, numeric values and history regression; fund-detail differences are flagged, not silently overwritten.",
   "assets": {
@@ -3908,22 +3908,8 @@
         {
           "date": "2026-07-13",
           "total": -424.661,
-          "fund_total": -424.7,
-          "funds": {
-            "ARKB": 0.0,
-            "BITB": 0.0,
-            "BRRR": 0.0,
-            "BTC": 53.4,
-            "BTCO": 0.0,
-            "BTCW": 0.0,
-            "DEFI": 0.0,
-            "EZBC": 0.0,
-            "FBTC": -245.6,
-            "GBTC": -53.1,
-            "HODL": 6.1,
-            "IBIT": -185.5,
-            "MSBT": 0.0
-          }
+          "fund_total": null,
+          "funds": {}
         },
         {
           "date": "2026-07-14",
@@ -6208,12 +6194,19 @@
         },
         {
           "date": "2026-12-30",
-          "total": 5.2,
-          "fund_total": 5.2,
+          "total": 53.2,
+          "fund_total": 53.2,
           "funds": {
+            "BITB": 0.0,
+            "BRRR": 0.0,
             "BTC": 3.0,
+            "BTCO": 0.0,
+            "BTCW": 0.0,
             "EZBC": 0.0,
+            "FBTC": 56.7,
             "GBTC": 0.0,
+            "HODL": 0.0,
+            "IBIT": -8.7,
             "MSBT": 2.2,
             "TBIT": 0.0
           }
@@ -9246,19 +9239,8 @@
         {
           "date": "2026-07-13",
           "total": -15.409,
-          "fund_total": -15.4,
-          "funds": {
-            "ETH": 0.0,
-            "ETHA": 0.0,
-            "ETHB": 0.0,
-            "ETHE": 0.0,
-            "ETHV": 0.0,
-            "ETHW": 0.0,
-            "EZET": 0.0,
-            "FETH": -15.4,
-            "QETH": 0.0,
-            "TETH": 0.0
-          }
+          "fund_total": null,
+          "funds": {}
         },
         {
           "date": "2026-07-14",
@@ -11375,13 +11357,19 @@
         },
         {
           "date": "2026-12-30",
-          "total": 4.5,
-          "fund_total": 4.5,
+          "total": 21.9,
+          "fund_total": 21.9,
           "funds": {
             "ETH": 4.5,
+            "ETHA": 56.4,
+            "ETHB": -41.8,
             "ETHE": 0.0,
+            "ETHV": 2.8,
+            "ETHW": 0.0,
             "EZET": 0.0,
+            "FETH": 0.0,
             "MSSE": 0.0,
+            "QETH": 0.0,
             "TETH": 0.0
           }
         }
